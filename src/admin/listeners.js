@@ -1026,10 +1026,14 @@ export const checkPinStatus = async (message) => {
       const perso = PERSONALITY.getAdmin().messageUpdate;
       const ref = message.reference;
       console.log("ref", ref);
-      
+
       const rGuild = await message.guild.fetch();
-      const rChannel = rGuild ? await rGuild.channels.fetch(ref.channelId) : null;
-      const rMessage = rChannel ? await rChannel.messages.fetch(ref.messageId) : null;
+      const rChannel = rGuild
+        ? await rGuild.channels.fetch(ref.channelId)
+        : null;
+      const rMessage = rChannel
+        ? await rChannel.messages.fetch(ref.messageId)
+        : null;
 
       //create embed
       const color = Colors.DarkGreen;
