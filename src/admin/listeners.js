@@ -721,7 +721,8 @@ export const onMessageUpdate = async (oldMessage, newMessage) => {
     return;
   }
   if (!oMessage.pinned && nMessage.pinned) {
-    //
+    // pinned messages are handled by checkPinStatus
+    // because of system message generated
   }
 
   //add creation date + channel
@@ -1024,10 +1025,15 @@ export const checkPinStatus = async (message) => {
       //is system and has a messageId reference => pin message
       const perso = PERSONALITY.getAdmin().messageUpdate;
       const ref = message.reference;
+      console.log("ref", ref);
+      
+      const rGuild = await message.guild.fetch();
+      const rChannel = rGuild ? await rGuild.channels.fetch(ref.channelId) : null;
+      const rMessage = rChannel ? await rChannel.messages.fetch(ref.messageId) : null;
 
       //create embed
       const color = Colors.DarkGreen;
-      const embed = setupEmbed(color, perso, message.author, "tag"); //setup embed
+      const embed = setupEmbed(color, perso, rMessage.author, "tag"); //setup embed
       const pinLog = await fetchAuditLog(
         message.guild,
         AuditLogEvent.MessagePin,
