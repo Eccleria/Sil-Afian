@@ -1,4 +1,5 @@
 ## 1.4.0
+- Feat: autoremove `invites` from banned members ([#79](https://github.com/Eccleria/Sil-Afian/issues/79)) ([#88](https://github.com/Eccleria/Sil-Afian/pull/88))
 - Fix: crash when reordering `forum` tags ([#64](https://github.com/Eccleria/Sil-Afian/issues/64)) ([#89](https://github.com/Eccleria/Sil-Afian/pull/89))
 - Fix: remove `dotenv` ads in console ([#90](https://github.com/Eccleria/Sil-Afian/pull/90))
 
