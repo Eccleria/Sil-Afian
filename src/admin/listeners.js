@@ -840,7 +840,14 @@ export const onGuildBanAdd = async (userBan) => {
   embed.addFields({ name: perso.id, value: user.id, inline: true });
   const log = await fetchAuditLog(userBan.guild, AuditLogEvent.MemberBanAdd, 1); //get auditLog
 
-  const mainLogMessage = await finishEmbed(perso, log.executor, embed, false, logChannel, log.reason);
+  const mainLogMessage = await finishEmbed(
+    perso,
+    log.executor,
+    embed,
+    false,
+    logChannel,
+    log.reason,
+  );
 
   //fetch all invites
   const guild = await logChannel.guild.fetch();
@@ -854,7 +861,6 @@ export const onGuildBanAdd = async (userBan) => {
   if (result) {
     //has invites to log and delete
     const embeds = result.reduce((acc, cur) => {
-
       //add creation date
       const uDate = new Date(cur.createdAt); //set date as Date object
       const unixDate = Math.floor(uDate / 1000);
@@ -865,13 +871,13 @@ export const onGuildBanAdd = async (userBan) => {
       console.log("iEmbed", iEmbed);
       iEmbed.addFields(
         { name: iPerso.date, value: unixTimestamp, inline: true },
-        { name: iPerso.inviteId, value: cur.code, inline: true},
+        { name: iPerso.inviteId, value: cur.code, inline: true },
         { name: iPerso.uses, value: cur.uses ? cur.uses : "0" },
       );
 
       return [...acc, iEmbed];
     }, []);
-    
+
     console.log(embeds);
     if (embeds.length) mainLogMessage[0].reply({ embeds: embeds });
   }
