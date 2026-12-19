@@ -233,7 +233,6 @@ export const onChannelUpdate = async (oldChannel, newChannel) => {
     const changes = chnLog.changes.map((obj) => [obj.key, obj.old, obj.new]);
     const text = changes.reduce((acc, cur) => {
       //create text to send
-      console.log("cur", cur);
       if (Array.isArray(cur[1])) {
         //form: [string, [Objects], [Objects]]
         //compare the 2 lists to get the difference
@@ -247,13 +246,16 @@ export const onChannelUpdate = async (oldChannel, newChannel) => {
           onlyInCur2.length > 0 ? Object.entries(onlyInCur2[0]) : null;
         const toReduce = cur1Entries
           ? { obj: cur1Entries, who: "cur1" }
-          : { obj: cur2Entries, who: "cur2" };
+          : cur2Entries
+            ? { obj: cur2Entries, who: "cur2" }
+            : { obj: [] };
 
         //determine update status to add more context on log
         let status;
         if (cur1Entries && cur2Entries) status = " modified";
         else if (cur1Entries) status = " removed";
-        else status = " added";
+        else if (cur2Entries) status = " added";
+        else status = " order modified";
 
         //write the list of each tag changes
         const draft6 = toReduce.obj.reduce((acc, [k, v], idx) => {

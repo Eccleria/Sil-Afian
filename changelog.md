@@ -1,4 +1,5 @@
 ## 1.4.0
+- Fix: crash when reordering `forum` tags ([#64](https://github.com/Eccleria/Sil-Afian/issues/64)) ([#89](https://github.com/Eccleria/Sil-Afian/pull/89))
 - Fix: remove `dotenv` ads in console ([#90](https://github.com/Eccleria/Sil-Afian/pull/90))
 
 ### 1.3.2
