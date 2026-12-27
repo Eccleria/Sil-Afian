@@ -113,7 +113,7 @@ export const onReactionAdd = async (messageReaction, user) => {
   if (
     messageReaction.message.channel.id ===
       currentServer.presentationChannelId &&
-    currentServer.presentationReactId === messageReaction.emoji.name
+    COMMONS.getShared().presentationReactId === messageReaction.emoji.name
   ) {
     presentationHandler(currentServer, messageReaction, user);
     return; //no command in presentation channel
