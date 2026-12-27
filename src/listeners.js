@@ -9,7 +9,7 @@ import {
   selectMenuHandler,
 } from "./commands/utils.js";
 import { isReleasedCommand } from "./helpers/index.js";
-import { COMMONS } from "./classes/commons.js";
+import { COMMONS } from "./classes/specific.js";
 import { readContentAndReact } from "./fun.js";
 import { PERSONALITY } from "./classes/personality.js";
 import { presentationHandler } from "./admin/alavirien.js";

@@ -5,7 +5,7 @@ import dayjs from "dayjs";
 import { EmbedBuilder } from "discord.js";
 import { channelSend, fetchChannel, fetchThread } from "ewilib";
 
-import { COMMONS } from "../classes/commons.js";
+import { COMMONS } from "../classes/specific.js";
 
 //#region Misc
 

@@ -27,7 +27,7 @@ import {
 } from "../helpers/index.js";
 import { createButton } from "./utils.js";
 import { GHOSTREPORT, ghostReportObject } from "../classes/ghostReport.js";
-import { COMMONS } from "../classes/commons.js";
+import { COMMONS } from "../classes/specific.js";
 
 //#region ButtonHandlers
 
