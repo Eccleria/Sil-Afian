@@ -60,7 +60,7 @@ import {
 } from "./error.js";
 
 // jsons import
-import { COMMONS } from "./classes/commons.js";
+import { COMMONS } from "./classes/specific.js";
 
 // fun imports
 import { setActivity, updateActivity } from "./fun.js";

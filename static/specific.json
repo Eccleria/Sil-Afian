@@ -1,0 +1,21 @@
+{
+  "test": {
+    "name": "test",
+    "guildId": "926909708072284170",
+    "announce": {},
+    "inAndOutLogChannelId": "1132983522819321976",
+    "logChannelId": "981478339439104090",
+    "logThreadId": "1017080172677177345"
+  },
+  "prod": {
+    "name": "prod",
+    "guildId": "816961245743808582",
+    "announce": {},
+    "inAndOutLogChannelId": "1131895386626326649",
+    "logChannelId": "959168176908804106",
+    "logThreadId": "1012365101594058762"
+  },
+  "shared": {
+    "name": "shared"
+  }
+}
