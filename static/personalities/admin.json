@@ -75,6 +75,15 @@
     "text": "Raison de la levée du ban :",
     "title": "Membre débanni"
   },
+  "invites": {
+    "delete": {
+      "author": "Créateurice :",
+      "date": "Créé le :",
+      "inviteId": "Code",
+      "title": "Invitation supprimée",
+      "uses": "Nombre d'invité.e.s"
+    }
+  },
   "messageDelete": {
     "attachment": "```Voici le.s pièce.s jointe.s du message principal loggé```",
     "author": "Auteur :",

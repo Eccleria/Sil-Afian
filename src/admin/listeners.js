@@ -233,7 +233,6 @@ export const onChannelUpdate = async (oldChannel, newChannel) => {
     const changes = chnLog.changes.map((obj) => [obj.key, obj.old, obj.new]);
     const text = changes.reduce((acc, cur) => {
       //create text to send
-      console.log("cur", cur);
       if (Array.isArray(cur[1])) {
         //form: [string, [Objects], [Objects]]
         //compare the 2 lists to get the difference
@@ -247,13 +246,16 @@ export const onChannelUpdate = async (oldChannel, newChannel) => {
           onlyInCur2.length > 0 ? Object.entries(onlyInCur2[0]) : null;
         const toReduce = cur1Entries
           ? { obj: cur1Entries, who: "cur1" }
-          : { obj: cur2Entries, who: "cur2" };
+          : cur2Entries
+            ? { obj: cur2Entries, who: "cur2" }
+            : { obj: [] };
 
         //determine update status to add more context on log
         let status;
         if (cur1Entries && cur2Entries) status = " modified";
         else if (cur1Entries) status = " removed";
-        else status = " added";
+        else if (cur2Entries) status = " added";
+        else status = " order modified";
 
         //write the list of each tag changes
         const draft6 = toReduce.obj.reduce((acc, [k, v], idx) => {
@@ -827,6 +829,7 @@ export const onGuildBanAdd = async (userBan) => {
 
   const personality = PERSONALITY.getAdmin(); //get personality
   const perso = personality.guildBan;
+  const iPerso = personality.invites.delete;
 
   if (isProduction && isTestServer(userBan)) return; //if in prod && modif in test server
 
@@ -837,7 +840,47 @@ export const onGuildBanAdd = async (userBan) => {
   embed.addFields({ name: perso.id, value: user.id, inline: true });
   const log = await fetchAuditLog(userBan.guild, AuditLogEvent.MemberBanAdd, 1); //get auditLog
 
-  finishEmbed(perso, log.executor, embed, false, logChannel, log.reason);
+  const mainLogMessage = await finishEmbed(
+    perso,
+    log.executor,
+    embed,
+    false,
+    logChannel,
+    log.reason,
+  );
+
+  //fetch all invites
+  const guild = await logChannel.guild.fetch();
+  const invitesManager = await guild.invites.fetch();
+
+  //console.log(invitesManager);
+
+  //get the collection of invites created by banned user
+  const result = invitesManager.filter((ivt) => ivt.inviterId === user.id);
+
+  if (result) {
+    //has invites to log and delete
+    const embeds = result.reduce((acc, cur) => {
+      //add creation date
+      const uDate = new Date(cur.createdAt); //set date as Date object
+      const unixDate = Math.floor(uDate / 1000);
+      if (isProduction) uDate.setHours(uDate.getHours() + 1); //add 1h to date
+      const unixTimestamp = parseUnixTimestamp(unixDate, "F"); //slice date string
+
+      const iEmbed = setupEmbed(Colors.Fuchsia, iPerso, cur.inviter, "tag");
+      console.log("iEmbed", iEmbed);
+      iEmbed.addFields(
+        { name: iPerso.date, value: unixTimestamp, inline: true },
+        { name: iPerso.inviteId, value: cur.code, inline: true },
+        { name: iPerso.uses, value: cur.uses ? cur.uses : "0" },
+      );
+
+      return [...acc, iEmbed];
+    }, []);
+
+    console.log(embeds);
+    if (embeds.length) mainLogMessage[0].reply({ embeds: embeds });
+  }
 };
 
 export const onGuildBanRemove = (userBan) => {
